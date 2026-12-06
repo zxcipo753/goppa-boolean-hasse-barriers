@@ -1,0 +1,3 @@
+n	k	d_max	u_max	s	independent_draws	layer_cap	failure_exponent
+131072	32768	64	63	10922	170	1/2	147
+131072	32768	80	79	10922	136	7/9	26

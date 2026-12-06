@@ -1,6 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{array}
@@ -42,47 +44,40 @@
 
 \title{Square-Root-Degree Boolean Hasse Interpolation and Dense-Support Barriers for Binary Goppa and Alternant Codes}
 
-\author{
-Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}. ORCID: \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}}
-\and
-Peiwei Wu\thanks{ORCID: \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}}
-}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}. ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.} \and Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{Version 1.0.2, December 2026}
 
-\date{December 6, 2026}
+\hypersetup{pdfauthor={Qian Peng and Peiwei Wu},pdftitle={Square-Root-Degree Boolean Hasse Interpolation and Dense-Support Barriers for Binary Goppa and Alternant Codes},pdfkeywords={binary Goppa codes, alternant codes, Hasse derivatives, polynomial interpolation, matroid base packing},pdflang={en}}
+\urlstyle{same}
+\newcommand{\pubdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\raggedbottom
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Motivated by recent polynomial-interpolation analyses of binary Goppa and alternant codes in the hold-out Boolean Hasse framework of Ghoshal, Ishai, Jain, and Sun, we investigate when the training kernel $K_T(d, u)$ of degree-$d$ squarefree homogeneous forms vanishing to Hasse order $u = d - 1$ on the training columns of a primal generator matrix has full scalar or gradient image on the held-out columns.
+Let a homogeneous form of degree $d$ vanish to multiplicity $d-1$ at the training columns of a binary generator matrix. Which values can it take at the remaining columns? For a uniform $[n,k]$ code with $k/n\to R\in(0,1)$, we give an elementary proof that every column can be separated from all the others, simultaneously for $3\le d\le ck/\sqrt n$ and each fixed $0<c<1$. For a fixed irreducible Goppa polynomial of degree $2\le t=o(\sqrt n)$ and a random support, a Fourier argument gives degrees up to $c_R\sqrt n/t$ at design rate tending to $R\in(0,1)$. In the dense regime $n=\Theta(2^m)$ the support can instead be fixed. An incidence count for a random irreducible polynomial then yields a common set of all but $O(\log n)$ columns, each separable in every degree from $3$ to $s$, provided $s\ge3$ is fixed and $R>1-1/s$. This argument allows rank-deficient check matrices. We also determine the cubic gradient rank under a three-block independence hypothesis and exhibit two configurations with the same local data and different quartic ranks.
 
-First, for uniformly random binary $[n, k]$ codes at any fixed rate $0 < R < 1$, we introduce a hereditary standard-monomial compression bound on the common zero set of $K_T(d, u)$ coupled with independent-tuple layer completion. For every fixed $0 < c < 1$, all $n$ columns simultaneously admit degree-$d$ scalar separators for every $3 \le d \le c k / \sqrt{n}$ with failure probability $\exp(-\Omega_c(\sqrt{n}))$, breaking the constant-degree barrier $d(\delta - 1) \le n - 1$ of products of linear forms and reaching the information-theoretic square-root degree scale. At $[131072, 32768]$, all columns separate simultaneously through degree $64$ (failure at most $2^{-147}$) and degree $80$ (at most $2^{-26}$). Via a Fourier random-subcode transfer lemma, this growing-multiplicity barrier extends two-sidedly to sparse irreducible binary Goppa codes at every fixed rate $0 < R < 1$ whenever $2 \le t = o(\sqrt{n})$, certifying full scalar image through $d \le c_R \sqrt{n}/t$ with failure $\exp(-\Omega_R(\sqrt{n}))$.
-
-Second, we break past the $t = o(\sqrt{q})$ Hasse--Weil barrier for \emph{dense} irreducible binary Goppa codes ($n = \Theta(q)$, $t = \Theta(q/\log q)$) without assuming full check-matrix rank. Using an exact polynomial-derivative incidence moment $\E_g[2^{r - \rank H_b(g)}] = O(b)$, we give two independent proofs (via Edmonds' matroid base-packing on a score-maximizing core and via diminishing marginal rank increments) showing that for every fixed $s \ge 3$ and rate $R > 1 - 1/s$, all but $O(\log n)$ original physical columns simultaneously admit exact degree-$d$ scalar separators for all $3 \le d \le s$, any fixed spanning holdout of size $h = o(n/\log n)$ has exact full scalar image with probability $1 - o(1)$, and for $s \ge 4$ the cubic gradient rank loss is at most $O(k_* \log n)$. At full support $n = q = 8192, t = 128$, at least $7{,}817$ of $8{,}192$ original columns simultaneously admit cubic separators with probability at least $1 - 2^{-40}$, and each fixed column succeeds with probability above $99.16\%$. An exhaustive dual census over all $178{,}951{,}344$ monic irreducible sextics over $\F_{32}$ ($t = 6 > \sqrt{32}$) confirms $\E[2^D] = 3068/2523 \approx 1.2160$.
-
-Finally, we prove an exact three-block multi-column cubic double-point rank formula $\rank J_T = ka - 2z_T$, exhibit a Lean-checked quartic counterexample ($25$ vs.\ $23$) ruling out a direct quartic extension, construct positive-rate symmetric determinantal matrix-pencil families achieving $u = \Theta_R(\sqrt{n})$, and derive exponential two-sided dense-support barriers for random-multiplier alternant codes across all five Classic McEliece lengths (with exception probabilities between $2^{-275}$ at length $4{,}608$ and $2^{-1052}$ at length $8{,}192$). Core algebraic and combinatorial lemmas are formally checked across $110$ Lean~4 declarations using only standard foundational axioms.
 \end{abstract}
+
+{\small\noindent\emph{Keywords.} binary Goppa codes, alternant codes, Hasse derivatives, polynomial interpolation, matroid base packing.\par\noindent\emph{2020 Mathematics Subject Classification.} 94B05, 05B35.\par}
 
 \section{Introduction}
 
-Understanding the algebraic structure of binary Goppa and alternant codes relative to uniformly random binary linear codes is a foundational question in coding theory and code-based cryptography. Recently, Ghoshal, Ishai, Jain, and Sun \cite{GIJS2026} introduced a hold-out Boolean Hasse interpolation framework: given a primal generator matrix $G = [p_1 \mid \cdots \mid p_n] \in \F_2^{k \times n}$ partitioned into a training set $T$ and a held-out set $H = [n] \setminus T$ of size $h = |H|$, one forms the kernel $K_T(d, u)$ of degree-$d$ homogeneous squarefree polynomials over $\F_2$ whose Hasse derivatives of all orders below $u$ vanish at every training column $p_i$ ($i \in T$), with $d = u + 1$, and evaluates $K_T(d, u)$ at the held-out columns $H$. When $E_H(K_T(d, u)) = \F_2^h$ on both a structured code ensemble and the matching uniform random $[n, k]$ ensemble, any decision rule depending solely on the held-out scalar image has negligible distinguishing advantage.
+Choose a basis from the training columns of a binary generator matrix. A homogeneous form of degree $d$ that vanishes to order $d-1$ at those basis columns is squarefree in these coordinates. If it vanishes to the same order at the other training columns, one can ask which values it takes on a prescribed holdout $H$. This question arises in the interpolation framework of Ghoshal, Ishai, Jain, and Sun \cite{GIJS2026}. The scalar image is a subspace of $\F_2^{|H|}$. If it equals the whole space except with probabilities $p$ and $p'$ in two ensembles, the total variation distance between the two scalar-image laws is at most $p+p'$. Other statistics of the interpolation kernel can retain information after this image is full. Higher-order vanishing also enters the work of Hemmert and Wiemers \cite{HemmertWiemers2026}. Wang computes single-column jet ranks in this setting \cite[\S11]{Wang2026}. Our rank formula concerns the dependencies among several columns at once.
 
-Two basic mathematical questions govern the reach of such hold-out statistics:
-\begin{enumerate}[label=(\arabic*),leftmargin=2em]
-\item \emph{How large can the multiplicity $u = d - 1$ grow at fixed rate $0 < R < 1$?} A natural algebraic construction of a single-column separator multiplies $d$ linear forms (codewords) whose supports are pairwise disjoint away from the target. However, any such split product forces $d(\delta - 1) \le n - 1$, where $\delta$ is the minimum distance of the code (Proposition~\ref{prop:product-ceiling}), capping $d = O_R(1)$ for positive-relative-distance codes. By contrast, comparing the ambient dimension $\binom{k}{d}$ of squarefree degree-$d$ forms against the at most $(n-1)\sum_{j=0}^{d-2}\binom{k}{j}$ training constraints leaves a positive dimension surplus all the way to $d = \Theta(\sqrt{n})$. Can non-factoring homogeneous forms actually fill the scalar image up to $d = \Theta(\sqrt{n})$, and can growing multiplicity be proved two-sidedly for irreducible binary Goppa codes?
-\item \emph{What happens in the dense-support regime $n = \Theta(q)$, $t = \Theta(q/\log q)$?} For sparse random supports with $t = o(\sqrt{q})$, Artin--Schreier curve bounds control every dual hyperplane simultaneously. Once $2(t-1)\sqrt{q} \ge q + 1$ (which holds for all five standard Classic McEliece parameter sizes \cite{McElieceSpec}), single-curve Hasse--Weil bounds degenerate to the trivial bound $q$. Moreover, whether a dense irreducible binary Goppa parity-check matrix attains full binary rank $r = mt$ with high probability remains a longstanding open problem. Can one establish exact Boolean Hasse interpolation barriers directly on the \emph{unmodified} dense irreducible Goppa code without assuming full check rank?
-\end{enumerate}
+A useful way to obtain the full image is to separate each target column from all other columns. The product of $d$ linear forms does this when the associated codewords meet pairwise only at the target. For a code of minimum distance $\delta$, this requires $d(\delta-1)\le n-1$. At positive relative distance the product construction therefore gives bounded degree. For a general squarefree form there are $\binom{k}{d}$ coefficients and at most $(n-1)\sum_{j=0}^{d-2}\binom{k}{j}$ training conditions. The dimension count suggests degrees of order $\sqrt n$ at fixed rate, but it leaves open whether evaluation at the target adds an independent condition.
 
-\subsection{Main Results}
+For uniform codes this question can be approached through the generalized weights of Reed--Muller codes \cite{Wei1991}. We give an elementary proof and use it as input for a random subcode of an irreducible Goppa code. This transfer works on sparse supports. At full or comparable support length $n=\Theta(q)$, the Goppa degree needed for constant design rate is of order $q/\log q$, beyond the range where a single Artin--Schreier estimate gives useful cancellation. Here we instead count how often an irreducible polynomial divides the derivative of a support polynomial. The resulting moment bound controls sets of individual columns even when the binary check matrix has less than its design rank.
 
-We resolve both questions across uniform binary codes, sparse and dense irreducible binary Goppa codes, and dense independent-multiplier alternant codes.
+\subsection{Main results}
 
 \begin{theorem}[Square-root-degree interpolation for uniform codes]\label{thm:uniform}
 Fix $0 < R < 1$ and $0 < c < 1$. Let $C$ be a uniformly chosen binary $[n, k]$ code with $k/n \to R$. With probability $1 - \exp(-\Omega_c(\sqrt{n}))$, simultaneously for every degree $3 \le d \le c k / \sqrt{n}$ (multiplicity $u = d - 1$) and every training information chart whose training basis avoids the target, every column admits a degree-$d$ scalar separator vanishing to order $u$ at all other columns. Consequently, $E_H(K_T(d, u)) = \F_2^h$ for every holdout $H$ whose training columns span. At $[n, k] = [131072, 32768]$, the elementary layer proof certifies simultaneous failure at most $2^{-147}$ through $d = 64$ and at most $2^{-26}$ through $d = 80$, while $\delta \ge 26{,}215$ rules out split products already at $d = 6$.
 \end{theorem}
 
-The square-root degree window of Theorem~\ref{thm:uniform} (with sharper finite exponents at $[131072, 32768]$) also follows from Wei's generalized Hamming weights for Reed--Muller codes \cite{Wei1991}, as anticipated in \cite[\S 5]{GIJS2026}; Section~\ref{sec:sqrt-degree} gives a self-contained elementary proof via recursive hereditary compression and independent-tuple completion.
+The square-root degree window of Theorem~\ref{thm:uniform} can also be obtained using Wei's generalized weights for Reed--Muller codes \cite{Wei1991}. Section~\ref{sec:sqrt-degree} gives the finite bounds used here by counting layers of a hereditary family.
 
 \begin{theorem}[Growing-multiplicity two-sided barrier for sparse irreducible Goppa codes]\label{thm:sparse-goppa}
 Fix $0 < R < 1$ and let $q = 2^m$, $r = mt$ satisfy $1 - r/n \to R$ with $2 \le t = o(\sqrt{n})$. For each length, fix an \emph{arbitrary} monic irreducible polynomial $g \in \F_q[X]$ of degree $t$ and draw an ordered support of $n$ distinct points uniformly from $\F_q$ (optionally conditioning on full binary check rank $r$). There exists $c_R > 0$ such that with probability $1 - \exp(-\Omega_R(\sqrt{n}))$, simultaneously for every $3 \le d \le c_R \sqrt{n}/t$ and every spanning training chart, both the irreducible Goppa code and the matching uniform $[n, n-r]$ code have full held-out scalar image $\F_2^h$. For example, $t \asymp n^{1/3}$ gives growing degree $d = \Omega(n^{1/6})$, and fixed $t$ gives $d = \Omega(\sqrt{n})$.
@@ -96,8 +91,8 @@ M_b = 2^{r-b} + \frac{2^r}{2 t I_q(t)}\!\left(\frac{b}{2} - 1 + 2^{-b}\right).
 Then:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
 \item Every fixed $b$-column block satisfies $\E_g[2^{r - \rank H_b(g)}] \le M_b$, hence $\Prob_g[r - \rank H_b(g) \ge j] \le M_b 2^{-j}$.
-\item For every integer $s \ge 3$ and real $\lambda > s$ with $\eta = 1 - \lambda b/n > 0$, there exists a random core $E \subseteq [n]$ of physical columns (with $n - |E| \le \lambda c$, $\Prob_g[c \ge j] \le M_b 2^{-\eta j}$, $\E_g c \le \log_2(M_b)/\eta$) such that for every $3 \le d \le s$, every column in $E$ has an exact degree-$d$ scalar separator against \emph{all} other columns of the unmodified Goppa code. If $s \ge 4$ and the shortened code on $E$ has positive dimension, cubic gradients can be prescribed arbitrarily on $E$ with zero gradient elsewhere; in any systematic chart with $a$ trained nonpivots ($b_T$ outside $E$) and $h$ held nonpivots ($b_H$ outside $E$), the cubic training rank lies in $[k_*(a - b_T), k_* a]$ and the held gradient image dimension lies in $[k_*(h - b_H), k_* h]$.
-\item In the dense constant-rate regime $n = \Theta(q)$, $t = \Theta(q/\log q)$, with design rate $1 - mt/n \to R \in (1 - 1/s, 1)$, all but $O_{R,s,A}(\log n)$ original columns lie in $E$ with probability $1 - O(n^{-A})$. For randomly ordered dense supports (or fixed full-field support $n = q$ by translation symmetry), any fixed spanning holdout of size $h = o(n/\log n)$ has exact full scalar image $\F_2^h$ with probability $1 - o(1)$, and cubic gradient rank loss is $O(k_* \log n)$ for $s \ge 4$.
+\item For every integer $s \ge 3$ and real $\lambda > s$ with $\eta = 1 - \lambda b/n > 0$, there exists a random core $E \subseteq [n]$ of physical columns (with $n - |E| \le \lambda c$, $\Prob_g[c \ge j] \le M_b 2^{-\eta j}$, $\E_g c \le \log_2(M_b)/\eta$) such that for every $3 \le d \le s$, every column in $E$ has an exact degree-$d$ scalar separator against \emph{all} other columns of the unmodified Goppa code. If $s \ge 4$ and the shortened code on $E$ has positive dimension, ordinary homogeneous cubics in $S_3$ realize arbitrary gradients on $E$ with zero gradient elsewhere. Consequently, in any systematic chart with $a$ trained nonpivots ($b_T$ outside $E$) and $h$ held nonpivots ($b_H$ outside $E$), the cubic training rank lies in $[k_*(a - b_T), k_* a]$ and the held gradient image dimension lies in $[k_*(h - b_H), k_* h]$.
+\item In the dense constant-rate regime $n = \Theta(q)$, $t = \Theta(q/\log q)$, with design rate $1 - mt/n \to R \in (1 - 1/s, 1)$, all but $O_{R,s,A}(\log n)$ original columns lie in $E$ with probability $1 - O(n^{-A})$. When $s\ge4$, the cubic gradient rank loss in a spanning training chart is $O(k_*\log n)$ on this event. Now prescribe one set of $h=o(n/\log n)$ held positions. Its complement spans for all sufficiently large $n$. If the support order is uniform, or if $n=q$ with field labels fixed, the scalar image on those positions is full in every degree $3\le d\le s$ with probability $1-O(h\log n/n)$.
 \item At full-support $n = q = 8192, t = 128$, with probability at least $1 - 2^{-40}$ over uniform irreducible $g$, at least $7{,}817$ of $8{,}192$ original columns simultaneously admit cubic scalar separators against every other column, and each fixed physical column succeeds with probability at least $1 - 68/8192 > 99.16\%$.
 \end{enumerate}
 \end{theorem}
@@ -121,11 +116,9 @@ Let $G = [I_k \mid P]$ be a systematic generator of a binary $[n, k]$ code ($r =
 For fixed distinct support $S \subseteq \F_q$ in the dense regime $|S| = n = \Theta(q)$, $t = \Theta(q/\log q)$, independent uniform multipliers $v_i \in \F_q^\times$, fixed $B \ge 2$, and design rate $1 - mt/n \to R \in (B/(B+1), 1)$, combining the block-rank theorem of Erd\'elyi, Heged\"us, Kiss, and Nagy \cite{EHKN2024} with Theorem~\ref{thm:cubic-structural} gives simultaneous two-sided full scalar image for all $2 \le u \le B$ and all holdouts $h \le 2t$ with total exception $2^{-\Omega(n)}$ (and exact cubic training rank, kernel dimension, and gradient image at $R > 3/4$). For a fixed holdout of size $2t$ at the five Classic McEliece lengths $(3488, 4608, 6688, 6960, 8192)$, the two-sided cubic scalar exception probabilities are at most $2^{-381}, 2^{-275}, 2^{-551}, 2^{-759}, 2^{-1052}$.
 \end{corollary}
 
-\subsection{Scope and Verification}
+In the dense irreducible model, the same large set of columns works for every degree in the stated range. The small-holdout probability is for each prescribed set of positions in the sampling models specified in Theorem~\ref{thm:dense-goppa}(iii). The independent-multiplier model in Corollary~\ref{cor:alternants} gives a simultaneous assertion over all holdouts of the indicated sizes.
 
-All results in this paper concern algebraic and coding-theoretic properties of the hold-out scalar image $E_H(K_T)$ and cubic gradient ranks $J_H(K_T)$ in spanning training charts; they do not evaluate live public keys, do not characterize the full coefficient distribution of $K_T$, and leave full $mt$-row rank of dense uniform irreducible Goppa codes and dense growing-multiplicity interpolation open. Core algebraic, combinatorial, and finite-certificate statements across our constructions are formally verified in Lean~4.35.0 across $110$ named declarations using only the standard kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), supplemented by dual C++20/Python/Ruby audits including an exhaustive census of all $178{,}951{,}344$ monic irreducible sextics over $\F_{32}$.
-
-\section{Preliminaries: Boolean Hasse Operators and Training Charts}\label{sec:prelim}
+\section{Hasse derivatives and training charts}\label{sec:prelim}
 
 Work over $\F_2$. Let $G = [p_1 \mid \cdots \mid p_n] \in \F_2^{k \times n}$ be a generator matrix of a binary $[n, k]$ linear code $C$, with columns $p_i \in \F_2^k$. Denote by $S_d$ the space of ordinary homogeneous polynomials of degree $d$ in $\F_2[x_1, \dots, x_k]$, and by $M_d \subseteq S_d$ the subspace of squarefree (multilinear) homogeneous forms of degree $d$, so $\dim M_d = \binom{k}{d}$.
 
@@ -218,20 +211,20 @@ For any nonzero $A \in \F_2^{r \times l}$, some row of $A$ is nonzero, so by thi
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sparse-goppa}]
-First draw $n$ support coordinates $a_1, \dots, a_n$ independently and uniformly from $\F_q$. Expanding $(1, a, \dots, a^{t-1})^\top / g(a)$ over an $\F_2$-basis of $\F_q$ yields $r = mt$ rows; by nondegeneracy of the absolute trace, every nonzero $\alpha \in \F_2^r$ corresponds uniquely to a nonzero polynomial $A \in \F_q[X]$ of degree $< t$ with $\langle \alpha, h(a) \rangle = \Tr_{\F_q/\F_2}(A(a)/g(a))$. The smooth projective Artin--Schreier curve $y^2 + y = A(x)/g(x)$ has $t$ simple poles (none rational since $g$ is irreducible of degree $t \ge 2$), genus $t - 1$ by Riemann--Hurwitz, and two rational points at infinity; Hasse--Weil therefore gives
+First draw $n$ support coordinates $a_1, \dots, a_n$ independently and uniformly from $\F_q$. Expanding $(1, a, \dots, a^{t-1})^\top / g(a)$ over an $\F_2$-basis of $\F_q$ yields $r = mt$ rows; by nondegeneracy of the absolute trace, every nonzero $\alpha \in \F_2^r$ corresponds uniquely to a nonzero polynomial $A \in \F_q[X]$ of degree $< t$ with $\langle \alpha, h(a) \rangle = \Tr_{\F_q/\F_2}(A(a)/g(a))$. The smooth projective Artin--Schreier curve $y^2 + y = A(x)/g(x)$ is geometrically connected: $A/g$ has a simple pole at each of the $t$ roots of $g$, whereas every pole of $h^2+h$ has even order. None of the poles is rational. Riemann--Hurwitz gives genus $t-1$, and the place at infinity splits into two rational points because $A/g$ vanishes there. The Hasse--Weil bound gives
 \begin{equation}\label{eq:hasse-weil}
 \left|\sum_{a \in \F_q} (-1)^{\Tr(A(a)/g(a))} + 1\right| \le 2(t - 1)\sqrt{q}, \qquad \epsilon \le \frac{1 + 2(t-1)\sqrt{q}}{q},
 \end{equation}
 uniformly in $g$.
 
-Choose $\delta \in (0, 1/2)$ with binary entropy $H_2(\delta) < R/4$, fix $0 < \alpha < \min(R/8, \delta/8)$, and set $l = \lfloor \alpha n / t \rfloor$ and $w = \lfloor \delta n \rfloor$. Because $m = \Theta_R(n/t) \gg \sqrt{n}$, for large $n$ we have $\epsilon \le 2^{-m/3}$ and $rl \le \alpha m n$, making $(2^{rl} - 1)\epsilon^w$ exponentially small in $mn$, while the thin-matrix tail is exponentially small in $n$. Notice that degree-$d$ separation is inherited \emph{upward} under row-space inclusion: if $Y = A G$ and $f$ separates column $i$ on $Y$, then $f \circ A$ separates column $i$ on $G$. Applying Theorem~\ref{thm:uniform-finite} to $Y$ with $K = l \gg \sqrt{n}$ and $c = 1/2$ gives simultaneous separation for all $3 \le d \le c_R \sqrt{n}/t$ (with $c_R = \alpha/3$) up to failure $\exp(-\Omega_R(\sqrt{n}))$. Finally, the support coordinates are distinct with probability at least $1 - \binom{n}{2}/q \to 1$, and full binary check rank fails with probability at most $(2^r - 1)((1+\epsilon)/2)^n = 2^{-\Omega(n)}$; conditioning on both events multiplies the failure bound by $1 + o(1)$. Theorem~\ref{thm:uniform} handles the matching uniform code.
+Choose $\delta \in (0, 1/2)$ with binary entropy $H_2(\delta) < R/4$, fix $0 < \alpha < \min(R/8, \delta/8)$, and set $l = \lfloor \alpha n / t \rfloor$ and $w = \lfloor \delta n \rfloor$. Because $m = \Theta_R(n/t) \gg \sqrt{n}$, for large $n$ we have $\epsilon \le 2^{-m/3}$ and $rl \le \alpha m n$, making $(2^{rl} - 1)\epsilon^w$ exponentially small in $mn$, while the thin-matrix tail is exponentially small in $n$. Notice that degree-$d$ separation is inherited \emph{upward} under row-space inclusion: if $Y = A G$ and $f$ separates column $i$ on $Y$, then the ordinary homogeneous pullback $f\circ A$ has the same target value. Linear substitution in its translated expansion preserves vanishing to order at least $d-1$, and Lemma~\ref{lem:chart} gives squarefreeness in each spanning training chart. Applying Theorem~\ref{thm:uniform-finite} to $Y$ with $K = l \gg \sqrt{n}$ and $c = 1/2$ gives simultaneous separation for all $3 \le d \le c_R \sqrt{n}/t$ (with $c_R = \alpha/3$) up to failure $\exp(-\Omega_R(\sqrt{n}))$. Finally, the support coordinates are distinct with probability at least $1 - \binom{n}{2}/q \to 1$, and full binary check rank fails with probability at most $(2^r - 1)((1+\epsilon)/2)^n = 2^{-\Omega(n)}$; conditioning on both events multiplies the failure bound by $1 + o(1)$. Theorem~\ref{thm:uniform} handles the matching uniform code.
 \end{proof}
 
 \begin{remark}[Entropy barrier to full-law subgenerator transfer]
 An ensemble supported on $F$ distinct $[n, n-r]$ codes produces at most $F 2^{(n-r)l}$ matrices in $\F_2^{l \times n}$, which have mass at most $F 2^{-rl}$ under the i.i.d.\ uniform law. In the dense regime $q = \Theta(n)$ at constant rate, $F \le q^n I_q(t)$ forces $l = O(\log n)$ for any vanishing-TV transfer of the full subgenerator law; reaching growing multiplicity in the dense regime therefore requires direct arguments rather than whole-law transfer.
 \end{remark}
 
-\section{Dense Irreducible Binary Goppa Codes Beyond Hasse--Weil}\label{sec:dense-goppa}
+\section{Dense irreducible binary Goppa codes}\label{sec:dense-goppa}
 
 In the dense regime $n = \Theta(q)$, $t = \Theta(q/\log q)$, the single-curve Hasse--Weil bound \eqref{eq:hasse-weil} saturates to $\epsilon = 1$ as soon as $2(t-1)\sqrt{q} \ge q + 1$. We bypass curve bounds completely by averaging the rank-deficiency moment over all $I_q(t)$ monic irreducible polynomials $g$ of degree $t$ over $\F_q$.
 
@@ -246,11 +239,11 @@ where $M_b$ is defined in \eqref{eq:Mb}. In particular, $\Prob_g[D_g \ge j] \le 
 \end{proposition}
 
 \begin{proof}
-A subset $T \subseteq S$ lies in $\ker_{\F_2} H_S(g)$ if and only if $\sum_{a \in T}(X - a)^{-1} = P'_T(X)/P_T(X) \equiv 0 \pmod{g(X)}$. Because $g$ is irreducible of degree $t \ge 2$, $\gcd(g, P_T) = 1$, so for $T \ne \varnothing$ this holds iff $g \mid P'_T$. In characteristic $2$, $P_T$ is squarefree, so $P'_T \ne 0$ has only even exponents and equals $Q_T^2$ for a unique nonzero polynomial $Q_T \in \F_q[X]$ of degree at most $\lfloor(|T| - 1)/2\rfloor$. Thus $g \mid P'_T \iff g \mid Q_T$, and each $T \ne \varnothing$ is divisible by $\nu_t(Q_T) \le (|T| - 1)/(2t)$ distinct irreducibles $g$ of degree $t$ (refining Berlekamp's factor-count bound $(|T| - 1)/t$ \cite{Berlekamp1973} via the binary squarefree derivative identity $g^2 \mid P'_T$). Double-counting pairs $(T, g)$ with $T \in \ker_{\F_2} H_S(g)$ (noting $|\ker_{\F_2} H_S(g)| = 2^{b - r + D_g}$) yields the exact identity in \eqref{eq:incidence-moment}, and $\sum_{\varnothing \ne T \subseteq S}(|T| - 1) = b 2^{b-1} - 2^b + 1$ yields the upper bound $M_b$. Because $t I_q(t) = \sum_{d \mid t} \mu(d) q^{t/d} = q^t(1 - O(t q^{-t/2}))$, we have $2^r / (t I_q(t)) \to 1$, so $M_b = O(b)$. Markov's inequality gives the tail bound.
+The usual check column has entries $a^j/g(a)$ for $0\le j<t$. In $\F_q[X]/(g)$, the inverse of $X-a$ is represented by $-(g(X)-g(a))/((X-a)g(a))$. In descending powers of $X$, the coefficients of $(g(X)-g(a))/(X-a)$ are monic polynomials in $a$ of successive degrees $0,\ldots,t-1$. Thus passage from the usual column to the coefficient vector of this inverse is an invertible triangular change of check coordinates. A subset $T \subseteq S$ lies in $\ker_{\F_2} H_S(g)$ if and only if $\sum_{a \in T}(X - a)^{-1} = P'_T(X)/P_T(X) \equiv 0 \pmod{g(X)}$. Because $g$ is irreducible of degree $t \ge 2$, $\gcd(g, P_T) = 1$, so for $T \ne \varnothing$ this holds iff $g \mid P'_T$. In characteristic $2$, $P_T$ is squarefree, so $P'_T \ne 0$ has only even exponents and equals $Q_T^2$ for a unique nonzero polynomial $Q_T \in \F_q[X]$ of degree at most $\lfloor(|T| - 1)/2\rfloor$. Thus $g \mid P'_T \iff g \mid Q_T$, and each nonempty $T$ can occur for only $\nu_t(Q_T) \le (|T| - 1)/(2t)$ irreducibles of degree $t$. We use here the binary identity $g^2\mid P'_T$ in the factor-count argument of Berlekamp \cite{Berlekamp1973}. It also gives the designed minimum distance: a nonempty codeword support has $2t\le\deg P'_T\le |T|-1$. Thus deleting at most $2t$ generator columns leaves a spanning set. Double-counting pairs $(T, g)$ with $T \in \ker_{\F_2} H_S(g)$ (noting $|\ker_{\F_2} H_S(g)| = 2^{b - r + D_g}$) yields the exact identity in \eqref{eq:incidence-moment}, and $\sum_{\varnothing \ne T \subseteq S}(|T| - 1) = b 2^{b-1} - 2^b + 1$ yields the upper bound $M_b$. Because $t I_q(t) = \sum_{d \mid t} \mu(d) q^{t/d} = q^t(1 - O(t q^{-t/2}))$, we have $2^r / (t I_q(t)) \to 1$, so $M_b = O(b)$. Markov's inequality gives the tail bound.
 \end{proof}
 
 \begin{remark}[Complete census of all $178{,}951{,}344$ sextics over $\F_{32}$]
-At $q = 32, t = 6$ ($t > \sqrt{q}$, $r = 30$), two completely independent C++20 enumerations (extension-field roots modulo affine symmetry versus direct polynomial-coefficient sieving over a distinct base-field representation) agreed entry-by-entry across all $I_{32}(6) = (32^6 - 32^3 - 32^2 + 32)/6 = 178{,}951{,}344$ monic irreducible sextics (Table~\ref{tab:sextics}). On the full field $b = 32$, the exact moment is $\E[2^{D_g}] = 3068/2523 \approx 1.2160$ (slightly below the i.i.d.\ binary benchmark $1.25$), and the $691{,}477{,}072$ total incidences consume only $18.02\%$ of the degree-only budget.
+At $q = 32, t = 6$ ($t > \sqrt{q}$, $r = 30$), two C++ enumerations (extension-field roots modulo affine symmetry versus direct polynomial-coefficient sieving over a distinct base-field representation) agreed entry-by-entry across all $I_{32}(6) = (32^6 - 32^3 - 32^2 + 32)/6 = 178{,}951{,}344$ monic irreducible sextics (Table~\ref{tab:sextics}). On the full field $b = 32$, the exact moment is $\E[2^{D_g}] = 3068/2523 \approx 1.2160$ (slightly below the i.i.d.\ binary benchmark $1.25$), and the $691{,}477{,}072$ total incidences consume only $18.02\%$ of the degree-only budget.
 \end{remark}
 
 \begin{table}[ht]
@@ -284,16 +277,7 @@ and set $E = \{i \in [n] : v_i \in W\}$ and $c = r - \dim W$. Clearly $W = \oper
 \end{equation}
 Because $\lambda > s$, deleting any single index $\tau \in E$ leaves at least $s \codim_W U$ columns of $E \setminus \{\tau\}$ outside every $U < W$. For every subset $A \subseteq E \setminus \{\tau\}$, applying this to $U = \operatorname{span}\{v_i : i \in A\}$ gives $|(E \setminus \{\tau\}) \setminus A| \ge s(\dim W - \rank A)$. By Edmonds' matroid base-packing theorem \cite{Edmonds1965}, $E \setminus \{\tau\}$ contains $s$ pairwise-disjoint bases of $W$.
 
-To control the random codimension $c$ (even though $W$ depends on $g$), draw an independent uniform audit subset $J \subseteq [n]$ of size $b$. Because each column outside $E$ raises the dimension above $W$ by at most $1$, $D_J = r - \rank H_J(g) \ge c - |J \setminus E|$. Conditioned on $g$, $\E_J[|J \setminus E|] = b(n - |E|)/n \le (\lambda b/n) c$, so $\E_J[D_J] \ge \eta c$ where $\eta = 1 - \lambda b/n > 0$. By convexity, $\E_J[2^{D_J}] \ge 2^{\eta c}$; taking expectations over $g$ and applying Proposition~\ref{prop:incidence} to each fixed $J$ gives $\E_g[2^{\eta c}] \le M_b$. Markov's and Jensen's inequalities yield $\Prob_g[c \ge j] \le M_b 2^{-\eta j}$ and $\E_g c \le \log_2(M_b)/\eta$.
-
-For scalar interpolation, fix $\tau \in E$ and express $v_\tau \in W$ in each of the $s$ disjoint bases of $W$ inside $E \setminus \{\tau\}$. This produces $s$ codewords $c^{(1)}, \dots, c^{(s)} \in C$ whose supports meet pairwise solely at $\tau$. Multiplying the linear forms corresponding to any $d$ of these codewords ($3 \le d \le s$) gives an ordinary degree-$d$ form equal to $1$ at $p_\tau$ and vanishing to multiplicity at least $d - 1$ at every other physical column of the unmodified code.
-
-For cubic gradients when $s \ge 4$, let $C_E$ be the shortened code supported on $E$ (the kernel of $H_E$ in $W$, of dimension $k' = |E| - w$ where $w = \dim W$). Pick four disjoint bases of $W$ inside $E$; taking one as check-pivot set yields a systematic generator of $C_E$ whose nonpivot matrix splits into three full-column-rank blocks. If $w > 0$, applying \eqref{eq:score-gap} to every hyperplane of $W$ shows that every nonzero dual codeword on $E$ has weight at least $\lceil \lambda \rceil \ge 5$, so every nonpivot generator column of $C_E$ has weight at least $4$. By Theorem~\ref{thm:cubic-structural}(i), squarefree cubics already have surjective gradients at all nonpivot columns of $C_E$ (and zero gradients at the unit pivots $e_i$); working in the ambient ordinary cubic space $S_3$ on $C_E$, monomials $x_i^2 x_j$ prescribe arbitrary gradient $e_j$ at unit pivot $e_i$ (and zero at all other unit pivots), after which Theorem~\ref{thm:cubic-structural}(i) corrects the residual at the nonpivots, yielding surjectivity onto $(\F_2^{k'})^{|E|}$ (if $w = 0$, $C_E = \F_2^{|E|}$ and monomials $x_i^2 x_j$ prescribe all gradients directly). Now extend a basis of $C_E$ to a basis of the original code $C$, giving each original column coordinates $(x_i, y_i)$ with $x_i = 0$ outside $E$. Assuming $k' > 0$, taking a partial derivative of a cubic in $x$ with prescribed gradient on $E$ realizes any desired scalar pattern on $E$ as a homogeneous quadric $Q(x)$ vanishing at $x = 0$. For each normal coordinate $y_j$, pick $Q_j(x)$ realizing the target $y_j$-derivatives on $E$; then $\sum_j y_j Q_j(x)$ supplies all normal derivatives on $E$ while having zero gradient outside $E$ (since $Q_j(0) = 0$ and $\nabla Q_j(0) = 0$). Adjusting the tangential components by a cubic in $x$ achieves arbitrary cubic gradients on $E$ with zero gradient on $[n] \setminus E$. By linear invariance and Euler's identity in degree $3$ (prescribing zero jets at the chart pivots to recover squarefree forms), the stated training-rank and held-gradient bounds follow in every systematic chart.
-
-For~(iii) and~(iv), choosing $s < \lambda < 1/(1-R)$ and $b/n \to \beta \in (1-R, 1/\lambda)$ keeps $\eta > 0$ and $M_b = O(n)$, so $n - |E| = O(\log n)$ with probability $1 - O(n^{-A})$. The intrinsic set $B_{\mathrm{int}}(g) \subseteq [n]$ of columns lacking a degree-$d$ separator satisfies $B_{\mathrm{int}}(g) \subseteq [n] \setminus E$; if a held set $H$ of size $h$ is sampled uniformly without replacement (or fixed under randomly ordered support, or fixed on $S = \F_q$ where translation invariance $g(X) \mapsto g(X - a)$ acts transitively on $B_{\mathrm{int}}(g)$), the union bound gives $\Prob[H \cap B_{\mathrm{int}}(g) \ne \varnothing] \le (h/n)\E[|B_{\mathrm{int}}(g)|] \le (h/n)\E[n - |E|] = O(h\log n/n) \to 0$ whenever $h = o(n/\log n)$. For sharp finite bounds, setting $\lambda = s + 1/(r+1)$ preserves the strict packing inequality while forcing the integer bound $n - |E| \le sc$, allowing $b = r$ and $\theta = 1/s - r/n > 0$ whenever $sr < n$, giving $\E[n - |E|] \le \log_2(M_r)/\theta$ and $\Prob[n - |E| \ge z] \le M_r 2^{-\theta z}$. Evaluating this formula at the five Classic McEliece sizes yields Table~\ref{tab:dense-finite}.
-\end{proof}
-
-\begin{table}[ht]
+\begin{table}[t]
 \centering\small
 \caption{Certified finite upper bounds on the expected number of excluded original columns $\E[n - |E|]$ and (in parentheses) the $1 - 2^{-40}$ tail bound for dense uniform irreducible binary Goppa codes on any fixed support of size $n$ (without conditioning on full check rank).}
 \label{tab:dense-finite}
@@ -310,7 +294,19 @@ $(8192, 13, 128)$ & $0.7969$ & $68$ ($375$) & $187$ ($1040$) \\
 \end{tabular}
 \end{table}
 
-\subsection{A Second, Elementary Proof Without Matroid Base-Packing}
+To control the random codimension $c$ (even though $W$ depends on $g$), draw an independent uniform audit subset $J \subseteq [n]$ of size $b$. Because each column outside $E$ raises the dimension above $W$ by at most $1$, $D_J = r - \rank H_J(g) \ge c - |J \setminus E|$. Conditioned on $g$, $\E_J[|J \setminus E|] = b(n - |E|)/n \le (\lambda b/n) c$, so $\E_J[D_J] \ge \eta c$ where $\eta = 1 - \lambda b/n > 0$. By convexity, $\E_J[2^{D_J}] \ge 2^{\eta c}$; taking expectations over $g$ and applying Proposition~\ref{prop:incidence} to each fixed $J$ gives $\E_g[2^{\eta c}] \le M_b$. Markov's and Jensen's inequalities yield $\Prob_g[c \ge j] \le M_b 2^{-\eta j}$ and $\E_g c \le \log_2(M_b)/\eta$.
+
+For scalar interpolation, fix $\tau \in E$ and express $v_\tau \in W$ in each of the $s$ disjoint bases of $W$ inside $E \setminus \{\tau\}$. This produces $s$ codewords $c^{(1)}, \dots, c^{(s)} \in C$ whose supports meet pairwise solely at $\tau$. Multiplying the linear forms corresponding to any $d$ of these codewords ($3 \le d \le s$) gives an ordinary degree-$d$ form equal to $1$ at $p_\tau$ and vanishing to multiplicity at least $d - 1$ at every other physical column of the unmodified code.
+
+For cubic gradients when $s \ge 4$, let $C_E$ be the shortened code supported on $E$ (the kernel of $H_E$ in $W$, of dimension $k' = |E| - w$ where $w = \dim W$). Pick four disjoint bases of $W$ inside $E$; taking one as check-pivot set yields a systematic generator of $C_E$ whose nonpivot matrix splits into three full-column-rank blocks. If $w > 0$, applying \eqref{eq:score-gap} to every hyperplane of $W$ shows that every nonzero dual codeword on $E$ has weight at least $\lceil \lambda \rceil \ge 5$, so every nonpivot generator column of $C_E$ has weight at least $4$. By Theorem~\ref{thm:cubic-structural}(i), squarefree cubics already have surjective gradients at all nonpivot columns of $C_E$ (and zero gradients at the unit pivots $e_i$); working in the ambient ordinary cubic space $S_3$ on $C_E$, monomials $x_i^2 x_j$ prescribe arbitrary gradient $e_j$ at unit pivot $e_i$ (and zero at all other unit pivots), after which Theorem~\ref{thm:cubic-structural}(i) corrects the residual at the nonpivots, yielding surjectivity onto $(\F_2^{k'})^{|E|}$ (if $w = 0$, $C_E = \F_2^{|E|}$ and monomials $x_i^2 x_j$ prescribe all gradients directly). Now extend a basis of $C_E$ to a basis of the original code $C$, giving each original column coordinates $(x_i, y_i)$ with $x_i = 0$ outside $E$. Assuming $k' > 0$, taking a partial derivative of a cubic in $x$ with prescribed gradient on $E$ realizes any desired scalar pattern on $E$ as a homogeneous quadric $Q(x)$ vanishing at $x = 0$. For each normal coordinate $y_j$, pick $Q_j(x)$ realizing the target $y_j$-derivatives on $E$; then $\sum_j y_j Q_j(x)$ supplies all normal derivatives on $E$ while having zero gradient outside $E$ (since $Q_j(0) = 0$ and $\nabla Q_j(0) = 0$). Adjusting the tangential components by a cubic in $x$ achieves arbitrary cubic gradients on $E$ with zero gradient on $[n] \setminus E$. By linear invariance and Euler's identity in degree $3$ (prescribing zero jets at the chart pivots to recover squarefree forms), the stated training-rank and held-gradient bounds follow in every systematic chart.
+
+For~(iii), choosing $s < \lambda < 1/(1-R)$ and $b/n \to \beta \in (1-R, 1/\lambda)$ keeps $\eta > 0$ and $M_b = O(n)$, so $n - |E| = O(\log n)$ with probability $1 - O(n^{-A})$. Let $B(g)$ consist of the positions lacking a separator in at least one degree $3\le d\le s$. The construction gives $B(g)\subseteq[n]\setminus E$, whence $\E_g|B(g)|=O(\log n)$. For a uniform $h$-subset independent of $g$, the expected intersection size with $B(g)$ is $h\,\E_g|B(g)|/n$. The same estimate holds for fixed positions under an independent random ordering. On full-field support, translation by $a$ carries the code for $g(X)$ to the coordinate translate for $g(X-a)$, as follows from the logarithmic-derivative check. Thus $B(g(X-a))=a+B(g)$ in field labels. Uniform irreducible $g$ has translation-invariant law, so each label has the same probability of belonging to $B(g)$. For each prescribed $H$ in either model the probability of meeting $B(g)$ is therefore $O(h\log n/n)$. When $h=o(n/\log n)$ the complement spans eventually, since $t=\Theta(n/\log n)$ and the designed distance is at least $2t+1$.
+
+For the finite bounds in~(iv) and Table~\ref{tab:dense-finite}, choose $\lambda=s+1/(r+1)$. Since $c\le r$, integrality gives $N_{\rm out}=n-|E|\le sc$. With $b=r$, the same independent subset $J$ satisfies $\E_J D_J\ge c-rN_{\rm out}/n\ge(1/s-r/n)N_{\rm out}$. Write $\theta=1/s-r/n$. Jensen's inequality and part~(i) now give $\E_g 2^{\theta N_{\rm out}}\le M_r$. When $\theta>0$, this bounds the expectation by $\log_2(M_r)/\theta$ and the tail at $z$ by $M_r2^{-\theta z}$. The last row of Table~\ref{tab:dense-finite} gives part~(iv), using full-field symmetry for the fixed-column bound.
+
+\end{proof}
+
+\subsection{An elementary proof of the scalar bound}
 
 \begin{theorem}[Diminishing-increment buffer theorem]\label{thm:buffer}
 Fix $s \ge 3$ and put $b = \lfloor n/s \rfloor > r$ and $K_0 = n s / (b - r)$. For any check matrix $H \in \F_2^{r \times n}$, define $f(a) = \E_{|J| = a}[r - \rank H_J]$. Then there exist $s$ disjoint physical blocks of size $b$ such that, except at most $K_0 f(r)$ labels $\tau \in [n]$, every block spans $v_\tau$ even after deleting $\tau$ from that block. Consequently, for any random check ensemble with $\E[2^{D_J}] \le M_r$ on $r$-column blocks, the minimum number $N_{\mathrm{bad}}$ of exceptional columns over partitions satisfies
@@ -332,12 +328,23 @@ By Euler's identity in degree $3$ ($f(p) = \sum_i p_i \partial_i f(p)$), the fir
 
 Because $P_A, P_B, P_C$ each have full column rank $r$, for each $p \in Q$ there exist linear forms $\ell_{A,p}, \ell_{B,p}, \ell_{C,p}$ supported on blocks $A, B, C$ respectively taking value $1$ at $p$ and $0$ at all $q \in Q \setminus \{p\}$. For any linear form $L$ supported on $A$ with $L(p) = 0$, the product $f = L \ell_{B,p} \ell_{C,p} \in M_3$ (squarefree by block disjointness) has zero gradient on $Q \setminus \{p\}$ and gradient $L$ at $p$; hence $v_{p, A}$ is orthogonal to every $L$ vanishing at $p_A$, forcing $v_{p, A} = c_{p, A} p_A$ for a scalar $c_{p, A} \in \F_2$. Symmetrically $v_{p, B} = c_{p, B} p_B$ and $v_{p, C} = c_{p, C} p_C$. Testing $f = \ell_{A,p} \ell_{B,p} \ell_{C,p}$ gives $c_{p, A} + c_{p, B} + c_{p, C} = 0$.
 
-If $p_A$ has two distinct nonzero coordinates $i, i'$, test $f = x_i x_{i'} \ell_{B, p} \in M_3$. For every $q \in Q$, the block-Euler derivative along $q_A$ is $2 f(q) = 0$ in $\F_2$, while along $q_B$ it is $f(q)$ and along $q_C$ it is $0$; thus the relation collapses to $c_{p, B} = 0$. Replacing $B$ by $C$ gives $c_{p, C} = 0$, hence $c_{p, A} = 0$ and $v_p = 0$. The same holds if $p_B$ or $p_C$ has weight at least $2$. If $\wt(p) = 3$ (one nonzero coordinate in each block), then $v_p$ is supported on those three coordinates and $\sum_{i} v_{p,i} \partial_i f(p)$ vanishes on all $f \in M_3$ iff $c_{p,A} + c_{p,B} + c_{p,C} = 0$, yielding a $2$-dimensional local dependency space per weight-$3$ point and zero cross-point dependencies. Hence the gradient rank on $Q$ is $k|Q| - 2z_Q$, and the full image is the direct product of the local images. Applying this to $T$ and $T \cup H$ yields all four formulas (and each $p \in Q$ has $\wt(p) \ge 3$, so its scalar image is full). Note that the single-column cubic and quartic ranks in this section also appear in Wang \cite[\S 11]{Wang2026}, and the defect-free case $z_Q = 0$ can be recovered via the Segre double-point bound of Nagel and Trok \cite[Theorem~5.3]{NagelTrok2016}.
+If $p_A$ has two distinct nonzero coordinates $i, i'$, test $f = x_i x_{i'} \ell_{B, p} \in M_3$. For every $q \in Q$, the block-Euler derivative along $q_A$ is $2 f(q) = 0$ in $\F_2$, while along $q_B$ it is $f(q)$ and along $q_C$ it is $0$; thus the relation collapses to $c_{p, B} = 0$. Replacing $B$ by $C$ gives $c_{p, C} = 0$, hence $c_{p, A} = 0$ and $v_p = 0$. The same holds if $p_B$ or $p_C$ has weight at least $2$. If $\wt(p) = 3$ (one nonzero coordinate in each block), then $v_p$ is supported on those three coordinates and $\sum_{i} v_{p,i} \partial_i f(p)$ vanishes on all $f \in M_3$ iff $c_{p,A} + c_{p,B} + c_{p,C} = 0$, yielding a $2$-dimensional local dependency space per weight-$3$ point and zero cross-point dependencies. Hence the gradient rank on $Q$ is $k|Q| - 2z_Q$, and the full image is the direct product of the local images. Applying this to $T$ and $T \cup H$ yields all four formulas (and each $p \in Q$ has $\wt(p) \ge 3$, so its scalar image is full). Note that the single-column cubic and quartic ranks in this section also appear in Wang \cite[\S 11]{Wang2026}, and Nagel and Trok \cite[Theorem~5.3]{NagelTrok2016} give a regularity bound in terms of the weights on projective subspaces. The argument here computes each weight-$3$ dependency explicitly.
 \end{proof}
 
 \begin{proposition}[Quartic counterexample to three-block determination]\label{prop:quartic-ce}
 Let $k = 7$ with blocks $A = \{1, 4, 7\}$, $B = \{2, 5\}$, $C = \{3, 6\}$, and fix $p = \{1, 2, 3\}$. Both $q_1 = \{1, 4, 5, 6, 7\}$ and $q_2 = \{1, 2, 4, 5, 6\}$ give column rank $2$ on each of $A, B, C$, point weights $(3, 5)$, individual cubic ranks $(5, 7)$, joint cubic rank $12$, and individual quartic ranks $(10, 16)$. Yet the joint quartic training ranks on $\{p, q_1\}$ and $\{p, q_2\}$ are $25$ and $23$ (kernel dimensions $10$ and $12$), respectively.
 \end{proposition}
+
+\begin{proof}
+Index the $35$ quartic monomials by increasing binary mask (bit $i-1$ represents $i$) and number the columns $0,\ldots,34$. For a point of support $D$ the row for a derivative $S$, $|S|\le2$, has ones at precisely those $A$ with $S\subseteq A$ and $A\setminus S\subseteq D$. Stack the $29$ rows for each of the two points. Binary row reduction, taking the rightmost nonzero entry as the pivot, gives the following pivot columns; intervals include their endpoints.
+\[
+\begin{array}{c|l}
+(p,q_1)&0,1,4,5,8,11\text{--}15,18,21\text{--}34\\
+(p,q_2)&0,1,2,4,5,6,8\text{--}15,18,21,23,27,29,31\text{--}34 .
+\end{array}
+\]
+This gives the ranks $25$ and $23$. The individual quartic ranks also follow from the single-support formula in Theorem~\ref{thm:disjoint} below. In each block the restrictions of the two columns are distinct and nonzero, so the cubic ranks follow from part~(i) of Theorem~\ref{thm:cubic-structural}.
+\end{proof}
 
 \begin{theorem}[Disjoint-support Hilbert series]\label{thm:disjoint}
 Represent row coefficient vectors in the graded squarezero algebra $A = \F_2[x_1, \dots, x_k]/(x_1^2, \dots, x_k^2)$. For supports $p_1, \dots, p_a \subseteq [k]$, the training row span at degree $d$ is the degree-$d$ component of the homogeneous ideal $J = (e_j(p_i) : 1 \le i \le a,\; j \ge 2)$, where $e_j(p) = \sum_{B \subseteq p,\, |B| = j} x_B$. If $p_1, \dots, p_a$ are pairwise disjoint of sizes $w_1, \dots, w_a \ge 1$, then for every $2 \le d \le k$,
@@ -351,7 +358,7 @@ where $B_w(z) = 1 + w z + \sum_{j=2}^w \bigl(\binom{w}{j} - \binom{w}{\min(j-2, 
 For $|S| \le d - 2$, the $S$-derivative row on $p$ has entry $1$ at monomial $x_A$ iff $S \subseteq A$ and $A \setminus S \subseteq p$, which is precisely $x_S e_{d - |S|}(p)$ in $A$ (matching the square-zero ideal presentation of Hemmert and Wiemers \cite{HemmertWiemers2026}). When $p_1, \dots, p_a$ are pairwise disjoint, $A/J$ factors as the tensor product of the unused-variable algebra and the single-block quotients $A_{w_i} / (e_j : j \ge 2)$. On a block of size $w$ in local degree $j \ge 2$, the stacked inclusion matrix of monomials of degree $\le j - 2$ on all $j$-subsets of $[w]$ has rank $\binom{w}{\min(j-2, w-j)}$ over every field (see Wilson \cite{Wilson1990}, Heged\"us--R\'onyai \cite[Corollary~3.1]{HegedusRonyai2003}, and Wang \cite[Lemma~11.3, Theorem~11.4]{Wang2026}). Multiplying the local Hilbert series gives the result.
 \end{proof}
 
-\subsection{The Split-Product Ceiling vs.\ Determinantal Matrix Pencils}
+\subsection{Split products and determinantal pencils}
 
 \begin{proposition}[Split-product ceiling]\label{prop:product-ceiling}
 Let $C$ be a binary $[n, k]$ code of minimum distance $\delta$. If a column $p_\tau$ admits a degree-$d$ separator $f = \prod_{j=1}^d \ell_j$ factoring into $d$ linear forms over $\F_2$, then $d(\delta - 1) \le n - 1$.
@@ -372,14 +379,16 @@ If $A(z)$ is a $d \times d$ linear matrix pencil over $\F_2$ such that $\rank A(
 \begin{proof}
 Expanding $\det(A(p_i) + t Y)$ by rows for an indeterminate matrix $Y$, every term using fewer than $d - 1$ rows from $t Y$ retains at least two rows from the rank-$\le 1$ matrix $A(p_i)$, which are linearly dependent and yield determinant $0$ in every characteristic. Thus $\det A(z)$ vanishes to formal Hasse order at least $d - 1$ at every $p_i$ ($i \in T$).
 
-For~(i), the $5$ unit vectors and $10$ weight-$2$ vectors $v_i \in \F_2^5$ give $15$ linearly independent rank-$1$ symmetric matrices $v_i v_i^\top$. Any nonzero linear functional on symmetric $5 \times 5$ matrices restricts on $aa^\top$ to a nonzero homogeneous-plus-linear quadratic Boolean form without constant term, which has weight at least $8$ on $\F_2^5 \setminus \{0\}$ (achieved by $a_1 a_2$, which vanishes on $I_5$). Thus the code is $[32, 15, 8]$, and in the rank-$1$ symmetric basis $\det A(z)$ is a squarefree sum of $1{,}296$ monomials (corresponding by Cauchy--Binet to spanning trees of $K_6$).
+For~(i), the $5$ unit vectors and $10$ weight-$2$ vectors $v_i \in \F_2^5$ give $15$ linearly independent rank-$1$ symmetric matrices $v_i v_i^\top$. A nonzero linear functional on symmetric $5 \times 5$ matrices restricts on $aa^\top$ to a nonzero homogeneous-plus-linear quadratic Boolean form without constant term, which has weight at least $8$ on $\F_2^5 \setminus \{0\}$ (achieved by $a_1 a_2$, which vanishes on $I_5$). Thus the code is $[32, 15, 8]$, and in the rank-$1$ symmetric basis $\det A(z)$ is a squarefree sum of $1{,}296$ monomials (corresponding by Cauchy--Binet to spanning trees of $K_6$).
 
-For~(ii), let $b$ grow, set $k_0 = b(b+1)/2$, sample $N = \lceil \max(128, 2/R) k_0 \rceil$ uniform nonzero rank-$1$ training points $aa^\top \in \F_2^{k_0}$, and append $h \le b$ held diagonal matrices supported on distinct $(b-1)$-subsets $S_j \subset [b]$ (separated by their principal $(b-1) \times (b-1)$ minors). Each nonzero functional on symmetric $b \times b$ matrices equals $1$ with probability at least $1/4$ on a random $aa^\top$; Hoeffding's inequality and a union bound over $2^{k_0}$ functionals certify training distance at least $N/8$ with probability $1 - 2^{-\Omega(N)}$. Setting $n = N + h$, $k = \lfloor R n \rfloor$, and appending $k - k_0$ independent uniform rows preserves positive relative minimum distance $c > 0$ (where $c < 1/8$ and $H_2(c) < 1 - R$) with probability $1 - 2^{-\Omega_R(n)}$, while the principal minors extend unchanged by ignoring the new coordinates.
+For~(ii), let $b$ grow, set $k_0 = b(b+1)/2$, sample $N = \lceil \max(128, 2/R) k_0 \rceil$ uniform nonzero rank-$1$ training points $aa^\top \in \F_2^{k_0}$, and append $h \le b$ held diagonal matrices supported on distinct $(b-1)$-subsets $S_j \subset [b]$ (separated by their principal $(b-1) \times (b-1)$ minors). Each nonzero functional on symmetric $b \times b$ matrices equals $1$ with probability at least $1/4$ on a random $aa^\top$; Hoeffding's inequality and a union bound over $2^{k_0}$ functionals certify training distance at least $N/8$ with probability $1 - 2^{-\Omega(N)}$. Setting $n = N + h$, $k = \lfloor R n \rfloor$, and appending $k - k_0$ independent uniform rows preserves positive relative minimum distance $c > 0$ (where $c < 1/8$ and $H_2(c) < 1 - R$) with probability $1 - 2^{-\Omega_R(n)}$, for the following reason. Each combination involving at least one new row is uniform on $\F_2^n$. The probability that any such combination has weight below $cn$ is at most $2^{k-n(1-H_2(c))}$. Combinations using the original rows have weight at least $N/8>cn$ for sufficiently large $b$. In particular the resulting matrix has rank $k$, and the training columns span because $h\le b=o(n)$.
+
+The minor on $S_j$ takes value $1$ on the $j$th held matrix and $0$ on the other held matrices. It ignores the added coordinates and vanishes to order $d-1$ at each training point by the rank-one argument. Lemma~\ref{lem:chart} puts these minors in $M_d$ in any training chart. At a different held point we use only its scalar value: the corresponding principal submatrix has rank $d-1$.
 \end{proof}
 
 \section{Dense Independent-Multiplier Alternant Codes}\label{sec:alternants}
 
-We now prove Corollary~\ref{cor:alternants}. Fix distinct field elements $a_1, \dots, a_n \in \F_q$ ($q = 2^m$, $r = mt < n$, $k = n - r$) and draw independent uniform multipliers $v_1, \dots, v_n \in \F_q^\times$. Expanding $v_i(1, a_i, \dots, a_i^{t-1})^\top$ over $\F_2$ gives the parity-check matrix $H \in \F_2^{r \times n}$. By Erd\'elyi, Heged\"us, Kiss, and Nagy \cite[Theorem~1, Proposition~11]{EHKN2024} (Proposition~2 in the arXiv preprint), any fixed $j$-column block of $H$ fails to have full binary row rank $r$ with probability at most $\gamma 2^{-j}$, where $\gamma = 2^r - 1$.
+We now prove Corollary~\ref{cor:alternants}. Fix distinct field elements $a_1, \dots, a_n \in \F_q$ ($q = 2^m$, $r = mt < n$, $k = n - r$) and draw independent uniform multipliers $v_1, \dots, v_n \in \F_q^\times$. Expanding $v_i(1, a_i, \dots, a_i^{t-1})^\top$ over $\F_2$ gives the parity-check matrix $H \in \F_2^{r \times n}$. The restriction to any fixed $j\ge r$ positions is a generalized Reed--Solomon check array with independent multipliers on that support. The maximum-trace-dimension bound for MDS codes \cite[Theorem~3 and Proposition~11]{EHKN2024} bounds its binary row-rank failure probability by $\gamma 2^{-j}$, where $\gamma=2^r-1$. For $j<r$ the bound is at least one.
 
 \begin{proof}[Proof of Corollary~\ref{cor:alternants}]
 Let $B \ge 2$, $L = \lfloor n / (B + 1) \rfloor \ge 2$, and fix a holdout $H_{\mathrm{held}}$ of size $h \le \min(2t, L)$. Partition $[n]$ into $B$ disjoint blocks of size $L$ outside $H_{\mathrm{held}}$ and a remainder block $W \supseteq H_{\mathrm{held}}$ of size $n - B L$. Require the first block to retain full row rank $r$ after any single column deletion, and the remaining $B$ blocks (including $W$) to have full row rank $r$. By \cite{EHKN2024}, this fails on either the alternant or uniform side with probability at most $F = \gamma(2L + B)2^{-L}$.
@@ -388,9 +397,9 @@ To ensure a training information chart exists inside $T = [n] \setminus H_{\math
 \[
 p_A = \frac{2^h - \sum_{j=0}^{\min(h, t)} \binom{h}{j}}{(q - 1)^t}, \qquad p_U = (2^h - 1) 2^{-r}
 \]
-on the alternant and uniform sides respectively. Both sides have full global check rank with probability at least $1 - \gamma 2^{-n}$. On the good event, choosing a check-pivot basis inside $W$ containing $H_{\mathrm{held}}$ puts the generator in systematic form $[I_k \mid P]$ whose rows split into $B$ full-column-rank blocks (with the first block robust to any single deletion, forcing weight $\ge 2$ there and hence total weight $\ge 4$ when $B \ge 3$). Multiplying one selector linear form per block (plus one coordinate variable from the first block) gives exact full scalar image for all $2 \le u \le B$; for $B \ge 3$, Theorem~\ref{thm:cubic-structural}(i) gives exact cubic training rank $k(r-h)$, kernel dimension $\binom{k}{3} - k(r-h)$, and held gradient image $kh$. Total two-sided exception is at most $(2F + p_A + p_U)/(1 - \gamma 2^{-n})$. For cubic ranks alone, four equal blocks of size $\lfloor n/4 \rfloor$ plus dual-distance-$\ge 5$ survival replace $F$ by $\gamma[4 \cdot 2^{-\lfloor n/4 \rfloor} + \binom{n}{4} 2^{-(n-4)}]$.
+on the alternant and uniform sides respectively. Both sides have full global check rank with probability at least $1 - \gamma 2^{-n}$. On the good event extend $H_{\mathrm{held}}$ to a check-column basis in $W$. In the systematic generator $[I_k\mid P]$ the rows indexed by each of the $B$ outside blocks span $\F_2^r$, since changing to the chosen check basis preserves their rank. Assign any unused rows to these blocks. The first block still spans after any one row is removed, so each nonpivot has at least two ones in that block and at least one in each other block. Fix a held nonpivot $\tau$ and choose a row $i$ of the first block with $P_{i\tau}=1$. Even after deleting $i$, this block has full column rank, so a linear form supported on the remaining rows takes value $1$ at $\tau$ and $0$ at every other nonpivot. Choose one such form in each of $u-1$ other blocks. Multiplying these $u$ forms by $x_i$ gives a squarefree polynomial of degree $u+1$, as the factors have disjoint variable supports. It equals $1$ at $\tau$, has $u$ vanishing factors at all other nonpivots, and at any unit pivot at most one factor is nonzero. This proves full scalar image for $2\le u\le B$. For $B\ge3$, Theorem~\ref{thm:cubic-structural}(i) gives exact cubic training rank $k(r-h)$, kernel dimension $\binom{k}{3} - k(r-h)$, and held gradient image $kh$. Total two-sided exception is at most $(2F + p_A + p_U)/(1 - \gamma 2^{-n})$. For cubic ranks alone, four equal blocks of size $\lfloor n/4 \rfloor$ plus dual-distance-$\ge 5$ survival replace $F$ by $\gamma[4 \cdot 2^{-\lfloor n/4 \rfloor} + \binom{n}{4} 2^{-(n-4)}]$.
 
-When $R > B/(B+1)$, $n = \Theta(q)$, and $t = \Theta(q/\log q)$, we have $L - r = \Omega(n)$ and $\sum_{h \le 2t} \binom{n}{h} = 2^{o(n)}$, giving a simultaneous $2^{-\Omega(n)}$ bound over all $h \le 2t$. Evaluating the exact rational bounds at the five Classic McEliece sizes yields Table~\ref{tab:alternants}.
+When $R > B/(B+1)$, $n = \Theta(q)$, and $t = \Theta(q/\log q)$, we have $L-r=\Omega(n)$, $p_A+p_U\le2^{-r+o(n)}$ and $\sum_{h\le2t}\binom nh=2^{o(n)}$ (here $2t=o(n)$ and $t\log_2(q-1)=r+o(1)$), giving a simultaneous $2^{-\Omega(n)}$ bound over all $h \le 2t$. Evaluating the exact rational bounds at the five parameter sets in the Classic McEliece specification \cite{McElieceSpec} gives Table~\ref{tab:alternants}.
 \end{proof}
 
 \begin{table}[ht]
@@ -410,52 +419,27 @@ $(8192, 6528, 13, 128)$ & $1052$ & $370$ & $380$ \\
 \end{tabular}
 \end{table}
 
-\section{Formal Verification and Independent Computational Audits}\label{sec:verification}
+A zero exponent in Table~\ref{tab:alternants} denotes the trivial upper bound $1$.
 
-Core algebraic, combinatorial, and finite-certificate steps throughout the paper have been machine-checked in Lean~4 against Mathlib across $17$ modular source files totaling $110$ named theorem declarations with zero occurrences of \texttt{sorry}, \texttt{admit}, custom axioms, or \texttt{native\_decide}; every audited declaration depends solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (Table~\ref{tab:lean}). Ensemble-level asymptotic steps invoking classical inputs (Artin--Schreier curve estimates, Edmonds' base-packing theorem, Erd\'elyi--Heged\"us--Kiss--Nagy's block bound, and binomial tail bounds) are presented as self-contained mathematical proofs in Sections~\ref{sec:sqrt-degree}--\ref{sec:alternants}.
+\section{Formal proofs and finite computations}\label{sec:verification}
 
-\begin{table}[ht]
-\centering\small
-\caption{Summary of Lean~4 kernel-verified modules accompanying this preprint ($110$ named declarations, zero custom axioms).}
-\label{tab:lean}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
-\toprule
-Lean Module Group & Formally Verified Components \\
-\midrule
-\texttt{BlockLemmas} ($5$ decls) & Coordinate degree test, proportional functional lemma, block Euler elimination, weight-$3$ two-freedom rule, split-product double counting \\
-\texttt{Core}, \texttt{Chart}, \texttt{Quartic}, \texttt{Construction}, \texttt{Counting}, \texttt{DenseMoment}, \texttt{Packed}, \texttt{Incidence} ($50$ decls) & Chart invariance at $d = u + 1$, exact quartic ranks $25$ and $23$ at $k = 7$ from Hasse matrices, determinantal vanishing, dense incidence identity, $[131072, 32768]$ integer bounds \\
-\texttt{Compression}, \texttt{Layers}, \texttt{Transfer}, \texttt{Packing}, \texttt{Buffer}, \texttt{Jets}, \texttt{Incidence}, \texttt{Alternant} ($55$ decls) & Recursive Boolean-cube hereditary compression (Lemma~\ref{lem:hereditary}), independent-tuple layer completion, Fourier transfer identity (Lemma~\ref{lem:fourier-transfer}), core-score and audit-block inequalities, diminishing marginal rank increments (Theorem~\ref{thm:buffer}), cubic gradient normal-direction lifting, Vandermonde alternant uniqueness \\
-\bottomrule
-\end{tabular}
-\end{table}
+The \href{https://github.com/zxcipo753/goppa-boolean-hasse-barriers/tree/b69fbd9e9099fd07b7507b419b715eb75a503283}{v1.0.1 source archive} accompanies the mathematical proofs. Its Lean files treat the coordinate test for squarefree forms, the hereditary-family and layer inequalities, algebraic and counting steps in the incidence and packing arguments, and the finite quartic matrices in Proposition~\ref{prop:quartic-ce}. The ensemble results also use the curve estimate, matroid base packing, and probabilistic arguments given in the text.
 
-Independently of Lean, dual C++20, Python, and Ruby implementations cross-checked:
-\begin{itemize}[leftmargin=1.5em]
-\item All $91$ finite check-rank distributions across small $(q, t)$ families, including the two completely independent enumerations of all $178{,}951{,}344$ monic irreducible sextics over $\F_{32}$ (Table~\ref{tab:sextics}).
-\item All $22$ exact rational probability bounds in Tables~\ref{tab:dense-finite} and \ref{tab:alternants} and the $[131072, 32768]$ uniform windows ($d \le 64$ and $d \le 80$).
-\item Exact hereditary compression across all $65{,}536$ subsets of $\{0, 1\}^4$ and all $1{,}680$ layer inequalities on its $168$ hereditary families, plus $972$ single-deletion core packings and explicit elimination on the $[32, 15, 8]$ determinantal code (training rank $2{,}972$, kernel dimension $31$).
-\end{itemize}
+The rank distribution in Table~\ref{tab:sextics} comes from two enumerations, one by roots in the extension field and one by irreducible polynomial coefficients. The finite probability bounds in Tables~\ref{tab:dense-finite} and~\ref{tab:alternants} are evaluations of the stated formulas. The census concerns the specified finite field; the asymptotic estimates use Proposition~\ref{prop:incidence}.
 
-\section{Discussion and Open Problems}
+\section{Further questions}
 
-Our theorems map out a clean barrier landscape for hold-out Boolean Hasse interpolation on binary linear codes: uniform codes achieve full scalar image up to square-root degree $\Theta(\sqrt{n})$ at every rate, sparse irreducible Goppa codes match them two-sidedly up to $\Omega(\sqrt{n}/t)$, dense independent-multiplier alternants match uniform codes up to constant degree $B$ with exponential certainty across Classic McEliece sizes, and even unmodified dense irreducible Goppa codes preserve exact scalar separation on all but $O(\log n)$ columns (and full scalar image on any $h = o(n/\log n)$ holdout) well past the Hasse--Weil threshold. Four concrete open problems remain:
-\begin{enumerate}[leftmargin=1.5em]
-\item \emph{Dense irreducible full check rank.} Tightening the incidence first moment \eqref{eq:incidence-moment} from $O(b)$ to $1 + o(1)$ would resolve whether dense uniform irreducible binary Goppa parity-check matrices attain full binary rank $mt$ with probability $1 - o(1)$.
-\item \emph{Growing multiplicity on dense structured codes.} Extending Theorem~\ref{thm:sparse-goppa} from $t = o(\sqrt{n})$ to dense alternant or dense irreducible Goppa codes ($t = \Theta(n/\log n)$) requires bypassing both the single-curve Hasse--Weil bound and the full-law entropy barrier.
-\item \emph{Sharp upper threshold for uniform codes.} Determining the exact cutoff constant $c^*(R)$ at the $\sqrt{n}$ degree scale where uniform binary $[n, k]$ codes lose simultaneous scalar separation remains open.
-\item \emph{Higher-degree training kernels and coefficient laws.} Moving beyond scalar images and cubic gradient ranks to the distribution of $K_T(d, u)$ in higher degrees remains an active direction alongside \cite{GIJS2026,Wang2026}.
-\end{enumerate}
+For dense irreducible codes the first moment controls the number of excluded columns. At $b=n$, a bound $\E 2^{D_g}=1+o(1)$ would also imply full binary check rank with high probability. It remains open whether one can dispense with all exceptional columns or let the interpolation degree grow at dense support. For uniform codes, Theorem~\ref{thm:uniform} supplies a sufficient degree range. An upper threshold for simultaneous separation would require a separate argument. The distribution of the full kernel beyond its scalar image and cubic gradients is another question \cite{GIJS2026,Wang2026}.
 
 \section*{Author contributions and use of AI}
 
-Qian Peng and Peiwei Wu conceived the research program, posed the growing-multiplicity and dense-support Boolean Hasse interpolation problem, directed the proof strategy, and take full responsibility for the mathematical content of the paper. AI assistants (Codex and Antigravity) contributed substantially to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
+Qian Peng and Peiwei Wu formulated the interpolation problems for growing multiplicity and dense support, directed the proofs, and take responsibility for the paper. Codex and Antigravity assisted with proof exploration, verification scripts, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
+\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
 
 \bibitem{McElieceSpec}
-M.~R.~Albrecht, D.~J.~Bernstein, T.~Chou, C.~Cid, J.~Gilcher, T.~Lange, V.~Maram, I.~von~Maurich, R.~Misoczki, R.~Niederhagen, K.~G.~Paterson, E.~Persichetti, C.~Peters, P.~Schwabe, N.~Sendrier, J.~Szefer, C.~J.~Tjhai, M.~Tomlinson, and W.~Wang.
-Classic McEliece: Conservative code-based cryptography (specification).
-NIST Post-Quantum Cryptography Standardization Round~4 Submission, October 2022.
+Classic McEliece submission team. \emph{Classic McEliece: conservative code-based cryptography}. Specification, 23 October 2022. \href{https://classic.mceliece.org/mceliece-spec-20221023.pdf}{Project specification}.
 
 \bibitem{Berlekamp1973}
 E.~R.~Berlekamp.
@@ -471,12 +455,12 @@ Minimum partition of a matroid into independent subsets.
 M.~Erd\'elyi, P.~Heged\"us, S.~Z.~Kiss, and G.~P.~Nagy.
 On linear codes with random multiplier vectors and the maximum trace dimension property.
 \emph{Journal of Mathematical Cryptology}, 18(1):20230022, 2024.
-\href{https://arxiv.org/abs/2309.00687}{arXiv:2309.00687}.
+\pubdoi{10.1515/jmc-2023-0022}.
 
 \bibitem{GIJS2026}
 A.~Ghoshal, Y.~Ishai, A.~Jain, and N.~Sun.
 Quasipolynomial cryptanalysis of the McEliece cryptosystem (or: PIR meets McEliece).
-IACR Cryptology ePrint Archive, Report 2026/1630, 2026.
+IACR Cryptology ePrint Archive, Report \href{https://eprint.iacr.org/2026/1630}{2026/1630}, 2026.
 
 \bibitem{HegedusRonyai2003}
 G.~Heged\"us and L.~R\'onyai.
@@ -484,9 +468,7 @@ Gr\"obner bases for complete uniform families.
 \emph{Journal of Algebraic Combinatorics}, 17(2):171--180, 2003.
 
 \bibitem{HemmertWiemers2026}
-L.~Hemmert and A.~Wiemers.
-Higher-order vanishing on binary Goppa codes.
-IACR Cryptology ePrint Archive, Report 2025/1661, 2025 (revised 2026; CRYPTO~2026).
+T.~Hemmert and A.~Wiemers. Distinguishing Goppa codes using higher-order vanishing. In \emph{Advances in Cryptology---CRYPTO 2026, Part IV}, pp.~191--223, Springer, 2026. \pubdoi{10.1007/978-3-032-35398-6_7}.
 
 \bibitem{MeszarosRonyai}
 T.~M\'esz\'aros and L.~R\'onyai.
@@ -494,14 +476,12 @@ Standard monomials and extremal vector systems.
 \emph{Electronic Notes in Discrete Mathematics}, 61:855--861, 2017.
 
 \bibitem{NagelTrok2016}
-U.~Nagel and B.~Trok.
-Interpolation and the weak Lefschetz property.
-\href{https://arxiv.org/abs/1611.06279}{arXiv:1611.06279}, 2016.
+U.~Nagel and B.~Trok. Segre's regularity bound for fat point schemes. \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5), 20(1):217--237, 2020. \pubdoi{10.2422/2036-2145.201702_008}.
 
 \bibitem{Wang2026}
 Y.~Wang.
 Projective jet geometry and hold-out rank of binary Goppa codes.
-IACR Cryptology ePrint Archive, Report 2026/2769, 2026.
+IACR Cryptology ePrint Archive, Report \href{https://eprint.iacr.org/2026/2769}{2026/2769}, 2026.
 
 \bibitem{Wei1991}
 V.~K.~Wei.

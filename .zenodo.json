@@ -2,8 +2,8 @@
   "title": "Square-Root-Degree Boolean Hasse Interpolation and Dense-Support Barriers for Binary Goppa and Alternant Codes",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-06",
-  "version": "1.0.1",
+  "publication_date": "2026-12-07",
+  "version": "1.0.2",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We investigate hold-out Boolean Hasse interpolation (d = u + 1) on primal generator matrices of uniform binary linear codes, sparse and dense irreducible binary Goppa codes, and dense independent-multiplier alternant codes. First, via recursive hereditary standard-monomial compression on the common zero set of the training kernel K_T(d, u) and independent-tuple layer completion, we prove that uniformly random binary [n, k] codes at every fixed rate 0 < R < 1 simultaneously admit degree-d scalar separators on all n columns for every 3 <= d <= c k / sqrt(n) with failure exp(-Omega_c(sqrt(n))), breaking the constant-degree split-product barrier d(delta - 1) <= n - 1 and reaching the square-root degree scale (at [131072, 32768], failure <= 2^(-147) through d = 64 and <= 2^(-26) through d = 80). A Fourier random-subcode transfer lemma extends this two-sidedly to sparse irreducible binary Goppa codes at every fixed rate whenever 2 <= t = o(sqrt(n)), certifying full scalar image through d <= c_R sqrt(n) / t. Second, for dense irreducible binary Goppa codes (n = Theta(q), t = Theta(q/log q)) beyond the Hasse-Weil barrier and without assuming full check rank, an exact polynomial-derivative incidence moment E_g[2^(r - rank H_b(g))] = O(b) paired with two independent proofs (Edmonds' matroid base-packing and diminishing marginal rank increments) shows that for R > 1 - 1/s (s >= 3), all but O(log n) original physical columns simultaneously admit exact degree-d separators for 3 <= d <= s, any fixed spanning holdout of size h = o(n/log n) achieves exact full scalar image with probability 1 - o(1), and cubic gradient rank loss is O(k_* log n) for s >= 4 (at n = q = 8192, t = 128, at least 7817 of 8192 original columns separate simultaneously at d = 3 with probability >= 1 - 2^(-40)). Finally, we prove an exact three-block cubic rank formula rank J_T = k a - 2 z_T, give a quartic counterexample (25 vs. 23 at k = 7), construct positive-rate determinantal matrix-pencil families reaching u = Theta_R(sqrt(n)), and derive exponential two-sided dense-support barriers for random-multiplier alternant codes across all five Classic McEliece lengths (2^(-275) at length 4608 through 2^(-1052) at length 8192).",
+  "description": "<p>Let a homogeneous form of degree d vanish to multiplicity d − 1 at the training columns of a binary generator matrix. Which values can it take at the remaining columns? For a uniform [n,k] code with k/n tending to R in (0,1), we give an elementary proof that every column can be separated from all the others, simultaneously for degrees 3 ≤ d ≤ ck/√n and each fixed 0 &lt; c &lt; 1. For a fixed irreducible Goppa polynomial of degree 2 ≤ t = o(√n) and a random support, a Fourier argument gives degrees up to c_R√n/t at fixed limiting design rate. In the dense regime n = Θ(2ᵐ), the support can instead be fixed. An incidence count for a random irreducible polynomial yields a common set of all but O(log n) columns, each separable in degrees 3 through s, for fixed s ≥ 3 and limiting design rate R &gt; 1 − 1/s. The argument allows rank-deficient check matrices. We also determine the cubic gradient rank under a three-block independence hypothesis and exhibit configurations with the same local data and different quartic ranks.</p><p><strong>Version 1.0.2.</strong> The dense-support theorem now states separately the simultaneous bound on the number of exceptional columns and the probability for a prescribed holdout. The proof explains where ordering or full-field symmetry enters. Explicit pivot columns give the quartic ranks 25 and 23.</p>",
   "keywords": [
     "binary Goppa codes",
     "alternant codes",
@@ -24,5 +24,13 @@
     "matroid base packing"
   ],
   "license": "cc-by-4.0",
-  "language": "eng"
+  "language": "eng",
+  "doi": "10.5281/zenodo.24890858",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/goppa-boolean-hasse-barriers/releases/tag/v1.0.2",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
 }

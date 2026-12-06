@@ -1,8 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this preprint or accompanying formalization, please cite it as below."
+message: "To cite the preprint, use the preferred citation below."
 title: "Square-Root-Degree Boolean Hasse Interpolation and Dense-Support Barriers for Binary Goppa and Alternant Codes"
-version: "1.0.1"
-date-released: "2026-12-06"
+version: "1.0.2"
+date-released: "2026-12-07"
+url: "https://doi.org/10.5281/zenodo.24890858"
+repository-code: "https://github.com/zxcipo753/goppa-boolean-hasse-barriers"
+type: software
 authors:
   - family-names: Peng
     given-names: Qian
@@ -19,3 +22,19 @@ keywords:
   - polynomial interpolation
   - code-based cryptography
   - matroid base packing
+
+preferred-citation:
+  type: report
+  title: "Square-Root-Degree Boolean Hasse Interpolation and Dense-Support Barriers for Binary Goppa and Alternant Codes"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  version: "1.0.2"
+  doi: "10.5281/zenodo.24890858"
+  url: "https://doi.org/10.5281/zenodo.24890858"

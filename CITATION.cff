@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this preprint or accompanying formalization, please cite it as below."
 title: "Square-Root-Degree Boolean Hasse Interpolation and Dense-Support Barriers for Binary Goppa and Alternant Codes"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-06"
 authors:
   - family-names: Peng

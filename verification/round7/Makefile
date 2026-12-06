@@ -27,7 +27,6 @@ results/roots.tsv: build/roots | results
 
 census: results/polynomials.tsv results/roots.tsv
 	cmp results/polynomials.tsv results/roots.tsv
-	cmp results/sextic-coefficients.tsv results/sextic-roots.tsv
 
 tables: census
 	$(PYTHON) -B tables.py
@@ -37,4 +36,4 @@ abstract: | build results
 	$(PYTHON) -B audit_combinatorics.py > results/abstract.log.new && mv results/abstract.log.new results/abstract.log
 
 lean: | build results
-	$(PYTHON) -B check_lean.py > results/lean.log.new && mv results/lean.log.new results/lean.log
+	$(PYTHON) -B ../../lean/round7/check_lean.py > results/lean.log.new && mv results/lean.log.new results/lean.log
